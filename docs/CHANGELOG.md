@@ -8,6 +8,15 @@ Desde **2.0.0** este repo es el monitor ligero `/ontoy`. Antes fue el stack de
 observabilidad (Grafana, Prometheus, Loki, Alertmanager, cAdvisor, exporters, Alloy),
 retirado en 2.0.0; su historico esta en [changelog/v1.md](./changelog/v1.md).
 
+## [No publicado]
+
+## [2.19.1] - 2026-11-23
+
+### Cambiado
+
+- Imágenes base a Python 3.15 y Node 26.
+- Proxy del socket de Docker en `dhi.io/nginx:1.31.9-alpine3.24`, la imagen hardened de mainline, en lugar de `nginx:1.30.6-alpine`.
+
 ## [2.19.0] - 2026-10-23
 
 ### Agregado: `node` por target en `targets.json`

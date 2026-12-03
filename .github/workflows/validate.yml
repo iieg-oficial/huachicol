@@ -2,9 +2,9 @@ name: Validate Configuration
 
 on:
   push:
-    branches: [production, develop]
+    branches: [production, staging, develop]
   pull_request:
-    branches: [production, develop]
+    branches: [production, staging, develop]
 
 jobs:
   validate-compose:
@@ -32,7 +32,7 @@ jobs:
 
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.13'
+          python-version: '3.15'
 
       - name: Run unit tests
         working-directory: monitor

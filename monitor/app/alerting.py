@@ -150,6 +150,11 @@ def evaluate(
             previous_version=previous_version,
         )
 
+    if result.host:
+        host = {**result.host, "medido_en": _iso(now)}
+    else:
+        host = (previous or {}).get("host") or {}
+
     state = {
         "slug": result.slug,
         "label": result.label,
@@ -160,7 +165,7 @@ def evaluate(
         "checks": result.checks,
         "containers": result.containers,
         "node": result.node,
-        "host": result.host,
+        "host": host,
         "latency_ms": result.latency_ms,
         "consecutive_failures": failures,
         "consecutive_successes": successes,

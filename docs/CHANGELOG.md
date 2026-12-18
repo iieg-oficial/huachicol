@@ -10,6 +10,17 @@ retirado en 2.0.0; su historico esta en [changelog/v1.md](./changelog/v1.md).
 
 ## [No publicado]
 
+### Agregado
+
+- Última lectura del host cuando un nodo se apaga. El `host` de cada servicio lleva `medido_en` y,
+  si el sondeo falla, conserva la última lectura en lugar de vaciarse. En el primer fallo esa lectura
+  entra a `host_history` aunque no tocara muestra, para diagnosticar CPU, RAM y disco de antes de la
+  caída. `/api/nodos` muestra el host más reciente del nodo.
+
+### Corregido
+
+- `/api/status/<slug>` devolvía `host` como texto JSON en lugar de objeto.
+
 ## [2.19.1] - 2026-11-23
 
 ### Cambiado

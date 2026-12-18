@@ -110,7 +110,11 @@ class Store:
             row = self._conn.execute(
                 "SELECT * FROM service_state WHERE slug = ?", (slug,)
             ).fetchone()
-        return dict(row) if row else None
+        if not row:
+            return None
+        state = dict(row)
+        state["host"] = json.loads(state["host"]) if state.get("host") else {}
+        return state
 
     def all_states(self) -> list[dict[str, Any]]:
         with self._lock:
@@ -246,10 +250,32 @@ class Store:
             ).fetchall()
         return [dict(row) for row in rows]
 
-    def guardar_host(self, nodo: str, metricas: dict[str, Any], cada_seg: int) -> bool:
+    def guardar_host(
+        self,
+        nodo: str,
+        metricas: dict[str, Any],
+        cada_seg: int,
+        medido_en: str | None = None,
+    ) -> bool:
         """Guarda una muestra si ya paso el intervalo. Devuelve si la guardo."""
+        metricas = {k: v for k, v in (metricas or {}).items() if k != "medido_en"}
         if not nodo or not metricas:
             return False
+
+        if medido_en:
+            with self._lock:
+                repetida = self._conn.execute(
+                    "SELECT 1 FROM host_history WHERE nodo = ? AND medido_en = ? LIMIT 1",
+                    (nodo, medido_en),
+                ).fetchone()
+                if repetida:
+                    return False
+                self._conn.execute(
+                    "INSERT INTO host_history (nodo, medido_en, metricas) VALUES (?,?,?)",
+                    (nodo, medido_en, json.dumps(metricas, ensure_ascii=False)),
+                )
+                self._conn.commit()
+            return True
 
         limite = (
             datetime.now(timezone.utc) - timedelta(seconds=cada_seg)

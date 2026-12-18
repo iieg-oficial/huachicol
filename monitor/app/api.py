@@ -82,8 +82,9 @@ def _agrupar_por_nodo(servicios: list[dict[str, Any]]) -> list[dict[str, Any]]:
         })
 
         checks = servicio.get("checks") or {}
-        if servicio.get("host"):
-            nodo["host"] = dict(servicio["host"])
+        host = servicio.get("host") or {}
+        if host and (host.get("medido_en") or "") >= (nodo["host"].get("medido_en") or ""):
+            nodo["host"] = dict(host)
             disco = checks.get("disk")
             if isinstance(disco, dict):
                 nodo["host"]["disk_used_percent"] = disco.get("used_percent")

@@ -10,6 +10,12 @@ retirado en 2.0.0; su historico esta en [changelog/v1.md](./changelog/v1.md).
 
 ## [No publicado]
 
+## [2.19.2] - 2026-12-18
+
+### Corregido
+
+- `dhi.io/nginx` 1.31.9 → 1.31.11-alpine3.24: CVE-2026-107494 (OpenSSL, HIGH). También en `compose.ontoy.yaml`.
+
 ## [2.19.1] - 2026-11-23
 
 ### Cambiado

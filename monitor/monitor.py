@@ -63,6 +63,10 @@ def run_cycle(config: Config, store: Store, notifier: Notifier) -> list[Event]:
         )
         if result.node and result.host:
             store.guardar_host(result.node, result.host, config.host_sample_interval)
+        elif state["node"] and state["host"] and state["consecutive_failures"] == 1:
+            store.guardar_host(
+                state["node"], state["host"], 0, medido_en=state["host"].get("medido_en")
+            )
 
         if event:
             events.append(event)

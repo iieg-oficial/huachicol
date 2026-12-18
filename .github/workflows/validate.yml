@@ -1,10 +1,8 @@
 name: Validate Configuration
 
 on:
-  push:
-    branches: [production, staging, develop]
   pull_request:
-    branches: [production, staging, develop]
+    branches: [staging]
 
 jobs:
   validate-compose:
